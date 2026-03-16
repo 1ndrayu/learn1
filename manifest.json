@@ -1,0 +1,16 @@
+{
+  "name": "Finance Score & Tracker",
+  "short_name": "FinScore",
+  "description": "Local, offline-capable personal financial tracker and CIBIL-like daily spend score generator.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#1a73e8",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iIzFBNzNFOCIgZD0iTTEyIDJDNi40OCAyIDIgNi40OCAyIDEyczQuNDggMTAgMTAgMTAgMTAtNC40OCAxMC0xMFMxNy41MiAyIDEyIDJ6bTAgMThjLTQuNDEgMC04LTMuNTktOC04czMuNTktOCA4LTggOCAzLjU5IDggOC0zLjU5IDgtOCA4em0uMzEtOC44NmMxLjc3LS40NSA2LjY5LTEuNzUgNi42OS0zLjE0IDAtMS40MS0zLjUxLTIuNTYtNy0yLjU2LTIuMTUgMC00Ljg5LjE3LTUuMi4yM3YyYy4zNC0uMDUgMi43LS4yMyA1LjA1LS4yMyAzIDEgMyAxLjk3IDMgMS45Ny01LjE2IDEuNDMtNi42OSAzLjE0LTYuNjkgNC45NiAwIDEuMDEuOTEgMS44MSAyLjM0IDIuMzRWMjBoMnYtMS42M2MyLjc4LS4zIDQuNjYtMS44NiA0LjY2LTMuNzggMC0yLjExLTMuMTEtMi44OC00LjcyLTMuMjl6Ii8+PC9zdmc+",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

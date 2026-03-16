@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Personal financial tracker and daily spend score generator with local caching.">
+    <title>Finance Score & Tracker</title>
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Round">
+</head>
+<body class="landing-layout">
+    
+    <!-- Fixed Top Header -->
+    <header class="glass-header">
+        <div class="header-content">
+            <div class="header-title">
+                <div class="title-with-sync">
+                    <h1>Spend<span class="text-gradient">Score</span></h1>
+                    <button class="icon-btn tooltip-btn" id="sync-btn" title="Sync Local File (Browser API)">
+                        <span class="material-icons-round">cloud_upload</span>
+                    </button>
+                </div>
+                <p class="subtitle" id="spend-pattern-subtext">Waiting for data</p>
+            </div>
+            
+            <div class="header-metrics">
+                <div class="mini-metric">
+                    <span class="material-icons-round" style="color: var(--primary-accent);">savings</span>
+                    <div>
+                        <span class="mini-val" id="savings-ratio-value">--%</span>
+                        <span class="mini-lbl">Savings</span>
+                    </div>
+                </div>
+                <div class="mini-metric">
+                    <span class="material-icons-round" style="color: var(--text-muted);">verified_user</span>
+                    <div>
+                        <span class="mini-val" id="emergency-fund-value">--</span>
+                        <span class="mini-lbl">Buffer</span>
+                    </div>
+                </div>
+                <div class="mini-metric">
+                    <span class="material-icons-round" style="color: var(--text-dark);">warning</span>
+                    <div>
+                        <span class="mini-val" id="debt-risk-value">--</span>
+                        <span class="mini-lbl" id="debt-risk-subtext">Debt</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Score Circle -->
+            <div class="header-score">
+                <div class="score-circle-small">
+                    <svg viewBox="0 0 100 100" class="progress-ring-small">
+                        <circle class="progress-ring__circle-bg" stroke-width="8" fill="transparent" r="42" cx="50" cy="50"/>
+                        <circle class="progress-ring__circle" stroke-width="8" fill="transparent" r="42" cx="50" cy="50" id="main-score-ring"/>
+                    </svg>
+                    <span class="score-value-small" id="main-score-value">--</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Scrollable Central Activity Log -->
+    <main class="activity-log-area">
+        <div class="list-container">
+            <div class="list-header">
+                <h2>Activity Log</h2>
+                <span class="pattern-badge" id="spend-pattern-value">--</span>
+            </div>
+            <div class="transaction-list" id="transaction-list">
+                <!-- Populated by JS -->
+                <div class="empty-state">
+                    <span class="material-icons-round empty-icon">receipt_long</span>
+                    <p>No transactions yet.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Fixed Bottom Footer (Quick Add) -->
+    <footer class="glass-footer">
+        <button id="toggle-form-btn" class="toggle-form-btn">
+            <span class="material-icons-round">add</span>
+            <span>New Transaction</span>
+        </button>
+        
+        <div class="footer-form-wrapper" id="footer-form-wrapper">
+            <form id="transaction-form" class="horizontal-form">
+                <div class="form-row">
+                    <div class="form-group flex-1">
+                        <label for="tx-type" class="sr-only">Type</label>
+                        <select id="tx-type" required>
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                            <option value="savings">Savings</option>
+                            <option value="debt_payment">Debt Repayment</option>
+                        </select>
+                    </div>
+                    <div class="form-group flex-2">
+                        <label for="tx-amount" class="sr-only">Amount</label>
+                        <div class="input-with-icon">
+                            <span class="material-icons-round">attach_money</span>
+                            <input type="number" id="tx-amount" step="0.01" min="0.01" placeholder="Amount" required>
+                        </div>
+                    </div>
+                    <div class="form-group flex-2">
+                        <label for="tx-category" class="sr-only">Category</label>
+                        <select id="tx-category" required>
+                            <option value="food">Food</option>
+                            <option value="transport">Transport</option>
+                            <option value="housing">Housing</option>
+                            <option value="entertainment">Fun</option>
+                            <option value="health">Health</option>
+                            <option value="salary">Salary</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group flex-2">
+                        <label for="tx-date" class="sr-only">Date</label>
+                        <input type="date" id="tx-date" required>
+                    </div>
+                    <div class="form-group flex-3">
+                        <label for="tx-note" class="sr-only">Note</label>
+                        <input type="text" id="tx-note" placeholder="Note...">
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <span class="material-icons-round">send</span>
+                    </button>
+                </div>
+                <p class="form-status" id="form-status"></p>
+            </form>
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="js/fs.js"></script>
+    <script src="js/db.js"></script>
+    <script src="js/finance.js"></script>
+    <script src="js/scoring.js"></script>
+    <script src="js/app.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js').catch(err => console.log('SW fail:', err));
+            });
+        }
+    </script>
+</body>
+</html>
